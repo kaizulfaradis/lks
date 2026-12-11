@@ -1,5 +1,5 @@
 $(document).ready(function() {
-    const apiUrl = 'https://qw1kss4c4b.execute-api.us-east-1.amazonaws.com/prod';
+    const apiUrl = 'https://qw1kss4c4b.execute-api.us-east-1.amazonaws.com/prod/bukutamu';
     let selectedGuestId = null;
 
     // Fungsi untuk menampilkan notifikasi
