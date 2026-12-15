@@ -1,5 +1,5 @@
 $(document).ready(function() {
-    const apiUrl = 'http://apiURL';
+    const apiUrl = 'http://BukuTamuALB-431101798.us-east-1.elb.amazonaws.com/bukutamu';
 
     let selectedGuestId = null; // ID tamu yang akan diperbarui
 
