@@ -63,46 +63,68 @@ $(document).ready(function() {
     }
 
     // Tambah/Edit tamu (POST/PUT)
-    $('#guestForm').submit(function(event) {
-        event.preventDefault();
-        const name = $('#name').val();
-        const message = $('#message').val();
-        const method = selectedGuestId ? 'PUT' : 'POST';
-        const url = selectedGuestId ? `${apiUrl}/${selectedGuestId}` : apiUrl;
-    
-        console.log("Mengirim data:", { nama: name, pesan: message }); // Debugging
-    
-        $.ajax({
-            url: url,
-            method: method,
-            data: JSON.stringify({ nama: name, pesan: message }),
-            contentType: 'application/json',
-            headers: {
-                "Access-Control-Allow-Origin": "*", // Tambahkan ini jika API mendukung
-            },
-            success: function(response) {
-                console.log("Respons API setelah POST:", response); // Debugging
-                $('#name').val('');
-                $('#message').val('');
-                selectedGuestId = null;
-                loadGuests();
-                showNotification(method === 'POST' ? 'Tamu berhasil ditambahkan!' : 'Tamu berhasil diperbarui!', 'success');
-            },
-            error: function(xhr) {
-                console.error("Gagal menambahkan tamu!", xhr.responseText);
-                showNotification(method === 'POST' ? 'Gagal menambahkan tamu!' : 'Gagal memperbarui tamu!', 'error');
-            }
-        });
-    });
-    
 
-    // Edit tamu (memasukkan data ke form)
-    window.editGuest = function(id, name, message) {
-        selectedGuestId = id;
-        $('#name').val(name);
-        $('#message').val(message);
-        showNotification('Edit mode: Silakan perbarui data tamu.', 'info');
-    };
+// Tambah/Edit tamu (POST/PUT)
+$('#guestForm').submit(function(event) {
+    event.preventDefault();
+
+    const name = $('#name').val().trim();
+    const message = $('#message').val().trim();
+
+    const method = selectedGuestId ? 'PUT' : 'POST';
+    const url = selectedGuestId
+        ? `${apiUrl}/${selectedGuestId}`
+        : apiUrl;
+
+    console.log("Mengirim data:", {
+        nama: name,
+        pesan: message
+    });
+
+    $.ajax({
+        url: url,
+        method: method,
+        data: JSON.stringify({
+            nama: name,
+            pesan: message
+        }),
+        contentType: 'application/json',
+        dataType: 'json',
+
+        // Jangan menambahkan Access-Control-Allow-Origin di sini.
+
+        success: function(response) {
+            console.log("Respons API:", response);
+
+            $('#name').val('');
+            $('#message').val('');
+            selectedGuestId = null;
+
+            loadGuests();
+
+            showNotification(
+                method === 'POST'
+                    ? 'Tamu berhasil ditambahkan!'
+                    : 'Tamu berhasil diperbarui!',
+                'success'
+            );
+        },
+
+        error: function(xhr, status, error) {
+            console.error("Status:", xhr.status);
+            console.error("Response:", xhr.responseText);
+            console.error("Error:", error);
+
+            showNotification(
+                method === 'POST'
+                    ? 'Gagal menambahkan tamu!'
+                    : 'Gagal memperbarui tamu!',
+                'error'
+            );
+        }
+    });
+});
+
 
     // Hapus tamu (DELETE)
     window.deleteGuest = function(id) {
