@@ -122,3 +122,4 @@ $(document).ready(function() {
     // Muat daftar tamu saat halaman dimuat
     loadGuests();
 });
+<!-- LKS 2027 - S3 Replication Test -->
